@@ -2,6 +2,8 @@ import { Schema, model } from "mongoose";
 
 const salesDetailSchema = new Schema({
   id_product: { type: Schema.Types.ObjectId, ref: "product" },
+  id_extras: { type: Schema.Types.ObjectId, ref: "extras", default: null },
+  id_size: { type: Schema.Types.ObjectId, ref: "size", default: null },
   id_store: { type: Schema.Types.ObjectId, ref: "store" },
   id_company: { type: Schema.Types.ObjectId, ref: "company" },
   // id_user: { type: Schema.Types.ObjectId, ref: "user" },
@@ -20,9 +22,7 @@ const salesDetailSchema = new Schema({
 
 const salesSchema = new Schema({
   no: { type: String, required: true },
-  id_user: { type: Schema.Types.ObjectId, ref: "user", default: null }, // USER GAK BOLEH NULL
-  // id_store: { type: Schema.Types.ObjectId, ref: "store", default: null },
-  // id_company: { type: Schema.Types.ObjectId, ref: "company", default: null },
+  id_user: { type: Schema.Types.ObjectId, ref: "user", required: true },
   id_order: { type: Schema.Types.ObjectId, ref: "order", default: null },
   id_sales_campaign: {
     type: Schema.Types.ObjectId,
@@ -36,8 +36,9 @@ const salesSchema = new Schema({
   },
   tax: { type: Number, required: true },
   total_price: { type: Number, required: true },
-  total_discount: { type: Number, required: true },
+  total_discount: { type: Number, default: 0 },
   total_quantity: { type: Number, required: true },
+  name: { type: String, required: true },
   keterangan: { type: String },
   total_number_item: { type: Number, required: true },
   status: { type: Number, enum: [1, 2], required: true, default: 2 },
