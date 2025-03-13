@@ -4,6 +4,7 @@ import MenuItem from "@/components/menu/menuItem";
 import { tokenDecoded } from "@/utils/tokenDecoded";
 import ContentRenderer from "@/components/nav/renderContents";
 import { rolePermissions } from "@/utils/permission";
+import { motion } from "framer-motion";
 import {
   TbReportAnalytics,
   TbBuilding,
@@ -121,7 +122,6 @@ const Sidebar = ({ setSelectedLink, selectedLink }) => {
   ];
 
   const filteredMenuConfig = useMemo(() => {
-    // INI LE
     return menuConfig
       .filter((item) => {
         if (["store"].includes(item.key) && !idCompany) {
@@ -161,27 +161,39 @@ const Sidebar = ({ setSelectedLink, selectedLink }) => {
   return (
     <div className="drawer lg:drawer-open">
       <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
-      <div className="drawer-content flex flex-col items-center justify-center overflow-auto">
-        <label
+      <motion.div
+        className="drawer-content flex flex-col items-center justify-center overflow-auto"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <motion.label
           htmlFor="my-drawer-2"
-          className="btn btn-primary drawer-button lg:hidden"
+          className="btn btn-primary drawer-button lg:hidden z-20 px-6 py-3 text-lg font-semibold"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
         >
           Open drawer
-        </label>
+        </motion.label>
         <ContentRenderer
           selectedLink={selectedLink}
           setSelectedLink={setSelectedLink}
           userRole={userRole}
         />
-      </div>
-      <div className="drawer-side relative">
-        <div className="top-16 menu w-80 px-4 py-2 border-b-4 border-black fixed z-50 bg-white">
-          <span className="flex items-center text-2xl font-bold ">
+      </motion.div>
+      <motion.div
+        className="drawer-side relative z-20"
+        initial={{ x: -300 }}
+        animate={{ x: 0 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+      >
+        <div className="top-20 menu w-80 px-4 py-2 border-b-4 border-black fixed z-50 bg-white shadow-lg rounded-xl">
+          <span className="flex items-center text-2xl font-bold">
             <TbUserSquare className="mr-4" />
             {userRole.charAt(0).toUpperCase() + userRole.slice(1)}
           </span>
         </div>
-        <ul className="menu bg-white mt-28 text-black min-h-full w-80 text-lg p-4 flex flex-col gap-1">
+        <ul className="menu bg-white mt-32 text-black min-h-full w-80 text-lg p-4 flex flex-col gap-2">
           {filteredMenuConfig.map((item) => {
             if (item.submenu) {
               return (
@@ -197,30 +209,40 @@ const Sidebar = ({ setSelectedLink, selectedLink }) => {
                   )}
                 >
                   {item.submenu.map((subItem) => (
-                    <MenuItem
-                      key={subItem.key}
-                      icon={subItem.icon}
-                      label={subItem.label}
-                      onClick={() => setSelectedLink(subItem.key)}
-                      isActive={selectedLink === subItem.key}
-                    />
+                    <motion.li
+                      key={item.key}
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <MenuItem
+                        icon={subItem.icon}
+                        label={subItem.label}
+                        onClick={() => setSelectedLink(subItem.key)}
+                        isActive={selectedLink === subItem.key}
+                        className="w-full"
+                      />
+                    </motion.li>
                   ))}
                 </ExpandableMenu>
               );
             }
             return (
-              <li key={item.key}>
+              <motion.li
+                key={item.key}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+              >
                 <MenuItem
                   icon={item.icon}
                   label={item.label}
                   onClick={() => setSelectedLink(item.key)}
                   isActive={selectedLink === item.key}
                 />
-              </li>
+              </motion.li>
             );
           })}
         </ul>
-      </div>
+      </motion.div>
     </div>
   );
 };
